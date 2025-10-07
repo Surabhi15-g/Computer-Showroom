@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Computer Showroom</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: url('images/hero-background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white; 
+        }
+        .login-container {
+            text-align: center;
+            width: 300px;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+        }
+        .login-container h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: white;
+        }
+        .login-container input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+        .login-container button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .signup-link {
+            margin-top: 10px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .signup-link:hover {
+            text-decoration: underline;
+        }
+        .welcome-message, .explore-message {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            text-shadow: none;
+        }
+        .welcome-message {
+            top: 15%;
+            font-size: 36px;
+            font-weight: bold;
+        }
+        .explore-message {
+            top: 25%;
+            font-size: 36px;
+            font-weight: bold;
+        }    
+    </style>
+</head>
+<body>
+    <div class="welcome-message">
+        Welcome to Our Online Computer Showroom
+    </div>
+    <div class="explore-message">
+        Explore the best computers and accessories
+    </div>
+    <div class="login-container">
+        <h2>Login to Computer Showroom</h2>
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button onclick="login()">Login</button>
+        <p>Don't have an account? <a class="signup-link" href="sign up.html">Sign Up</a></p>
+        <p id="error-message" class="error-message"></p>
+    </div>
+
+    <script>
+        function login() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const errorMessage = document.getElementById("error-message");
+
+            // Clear previous error messages
+            errorMessage.textContent = "";
+
+            // Validate if both fields are filled
+            if (!username || !password) {
+                errorMessage.textContent = "Please fill out both fields.";
+                return;
+            }
+
+            // Retrieve users from Local Storage
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+
+            // Check if the entered credentials match any stored user
+            const user = users.find(user => user.username === username && user.password === password);
+
+            if (user) {
+                // Redirect to the home page if login is successful
+                window.location.href = "index.html";
+            } else {
+                // Show error message if login fails
+                errorMessage.textContent = "Invalid username or password. Please try again.";
+            }
+        }
+    </script>
+</body>
+</html>

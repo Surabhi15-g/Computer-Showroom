@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Computer Showroom</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: url('images/hero-background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+        .signup-container {
+            text-align: center;
+            width: 300px;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black background for contrast */
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+        }
+        .signup-container h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .signup-container input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+        .signup-container button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <h2>Create an Account</h2>
+        <input type="text" id="new-username" placeholder="Username" required>
+        <input type="password" id="new-password" placeholder="Password" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <button onclick="signUp()">Sign Up</button>
+        <p id="error-message" class="error-message"></p>
+    </div>
+    <script>
+        function signUp() {
+            const username = document.getElementById("new-username").value;
+            const password = document.getElementById("new-password").value;
+            const email = document.getElementById("email").value;
+            const errorMessage = document.getElementById("error-message");
+    
+            // Clear previous error messages
+            errorMessage.textContent = "";
+    
+            // Check if all fields are filled
+            if (!username || !password || !email) {
+                errorMessage.textContent = "Please fill out all fields.";
+                return;
+            }
+    
+            // Basic validation for email format
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                errorMessage.textContent = "Please enter a valid email address.";
+                return;
+            }
+    
+            // Check if the user already exists
+            const existingUsers = JSON.parse(localStorage.getItem('users')) || [];
+            const userExists = existingUsers.some(user => user.email === email);
+            if (userExists) {
+                errorMessage.textContent = "An account with this email already exists.";
+                return;
+            }
+    
+            // Create a new user object
+            const newUser = {
+                username,
+                email,
+                password // In a real application, never store passwords in plain text!
+            };
+    
+            // Store the user in localStorage
+            existingUsers.push(newUser);
+            localStorage.setItem('users', JSON.stringify(existingUsers));
+    
+            // Simulate successful signup and redirect to login page
+            alert("Account created successfully! Please log in.");
+            window.location.href = "login.html"; // Redirect to the login page
+        }
+    </script>
+</body>
+</html>

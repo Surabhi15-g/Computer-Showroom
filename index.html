@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Computer Showroom</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Modal styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgb(0,0,0); /* Fallback color */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+        }
+
+        .modal-content {
+            background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black background for contrast */
+            color: white; /* White text color */
+            margin: 15% auto; /* 15% from the top and centered */
+            padding: 20px;
+            border: none; /* Optional: remove border */
+            border-radius: 10px; /* Rounded corners */
+            width: 80%; /* Could be more or less, depending on screen size */
+            text-align: center;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5); /* Add shadow for a 3D effect */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: white; /* Change close button color on hover */
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button {
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <div class="logo">Computer Showroom</div>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about us.html">About Us</a></li>
+                <li><a href="contact us.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome To Our Online Computer Showroom</h1>
+        <h2>Explore The Best Computers And Accessories</h2>
+        <a href="#products"><button>Shop Now</button></a> 
+    </section>
+
+    <!-- Product Section -->
+    <section id="products" class="products">
+        <h2>Our Featured Computers</h2>
+        <div class="product-container">
+            <!-- Product Cards -->
+            <div class="product-card">
+                <img src="images/computer1.jpg" alt="Computer 1">
+                <h3>Dell Inspiron 14 Plus Laptop</h3>
+                <p>16GB RAM, Intel Core i7, 512GB SSD</p>
+                <p>Price: ₹109,489.87</p>
+                <button onclick="placeOrder('Dell Inspiron 14 Plus Laptop')">Buy Now</button>
+            </div>
+            <div class="product-card">
+                <img src="images/computer2.jpg" alt="Computer 2">
+                <h3>HP Pavilion Laptop</h3>
+                <p>8GB RAM, AMD Ryzen 5, 256GB SSD</p>
+                <p>Price: ₹61,999</p>
+                <button onclick="placeOrder('HP Pavilion Laptop')">Buy Now</button>
+            </div>
+            <div class="product-card">
+                <img src="images/computer3.jpg" alt="Computer 3">
+                <h3>Lenovo Legion Gaming Laptop</h3>
+                <p>16GB RAM, Intel Core i5, 1TB HDD + 256GB SSD</p>
+                <p>Price: ₹1,26,268</p>
+                <button onclick="placeOrder('Lenovo Legion Gaming Laptop')">Buy Now</button>
+            </div>
+            <div class="product-card">
+                <img src="images/computer4.jpg" alt="Computer 4">
+                <h3>ASUS Vivobook 15 Laptop</h3>
+                <p>4GB RAM, Intel Core i3, 1TB HDD</p>
+                <p>Price: ₹31,990</p>
+                <button onclick="placeOrder('ASUS Vivobook 15 Laptop')">Buy Now</button>
+            </div>
+            <div class="product-card">
+                <img src="images/computer5.jpg" alt="Computer 5">
+                <h3>Acer Aspire 5 15 Laptop</h3>
+                <p>8GB RAM, Intel Core i3, 512GB SSD</p>
+                <p>Price: ₹39,999</p>
+                <button onclick="placeOrder('Acer Aspire 5 15 Laptop')">Buy Now</button>
+            </div>
+            <div class="product-card">
+                <img src="images/computer6.jpg" alt="Computer 6">
+                <h3>Microsoft Surface Laptop</h3>
+                <p>8GB RAM, Intel evo i5, 256GB SSD</p>
+                <p>Price: ₹98,990</p>
+                <button onclick="placeOrder('Microsoft Surface Laptop')">Buy Now</button>
+            </div>
+            <div class="product-card">
+                <img src="images/computer7.jpg" alt="Computer 7">
+                <h3>Apple 13" MacBook</h3>
+                <p>8GB RAM, Gold M1 Chip, 256GB SSD</p>
+                <p>Price: ₹89,990</p>
+                <button onclick="placeOrder('Apple 13\" MacBook')">Buy Now</button>
+            </div>
+            <div class="product-card">
+                <img src="images/computer8.jpg" alt="Computer 8">
+                <h3>Samsung Galaxy Book 3</h3>
+                <p>16GB RAM, Intel Core i7, 512GB SSD</p>
+                <p>Price: ₹59,999</p>
+                <button onclick="placeOrder('Samsung Galaxy Book 3')">Buy Now</button>
+            </div>
+            <div class="product-card">
+                <img src="images/computer9.jpg" alt="Computer 9">
+                <h3>MSI Katana Gaming Laptop</h3>
+                <p>16GB RAM, Intel Core i7, 256GB SSD</p>
+                <p>Price: ₹86,990</p>
+                <button onclick="placeOrder('MSI Katana Gaming Laptop')">Buy Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Online Computer Showroom. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Order Confirmation</h2>
+            <p id="modalMessage">Your order for [Laptop Name] has been successfully placed!</p>
+            <button onclick="cancelOrder()">Cancel Order</button>
+            <button onclick="goToHome()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        function placeOrder(laptopName) {
+            document.getElementById("orderModal").style.display = "block"; // Show modal
+            document.getElementById("modalTitle").innerText = "Order Confirmation";
+            document.getElementById("modalMessage").innerText = "Your order for " + laptopName + " has been successfully placed!";
+        }
+
+        function closeModal() {
+            document.getElementById("orderModal").style.display = "none"; // Hide modal
+        }
+
+        function goToHome() {
+            closeModal();
+            // Redirect to homepage or confirmation page
+            window.location.href = "index.html"; // Change as needed
+        }
+
+        function cancelOrder() {
+            document.getElementById("modalTitle").innerText = "Order Cancelled";
+            document.getElementById("modalMessage").innerText = "Your order has been cancelled.";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Online Computer Showroom</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Add your styles here */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-right: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .services {
+            max-width: 1200px; /* Limit the width of the content */
+            margin: 20px auto; /* Center the content */
+            padding: 20px; /* Add padding around the content */
+            background-color: #f9f9f9; /* Light background for contrast */
+            border-radius: 8px; /* Rounded corners */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+        }
+
+        h2 {
+            margin: 20px 0 10px 0; /* Add margin above and below heading */
+        }
+
+        .service-card {
+            margin: 20px 0; /* Add margin between service cards */
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #28a745; /* Green background */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838; /* Darker green on hover */
+        }
+
+        .confirmation {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #d4edda; /* Light green background */
+            color: #155724; /* Dark green text */
+            border: 1px solid #c3e6cb; /* Light green border */
+            border-radius: 5px;
+            display: none; /* Initially hidden */
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px 0;
+            background-color: #333;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <div class="logo">Computer Showroom</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about us.html">About Us</a></li>
+                <li><a href="contact us.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Make The Best Use Of Our Online Computer Showroom Services</h1>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <h2>Our Services</h2>
+        
+        <div class="service-card">
+            <input type="checkbox" id="pcInstallation" value="PC Installation">
+            <label for="pcInstallation">PC Installation - Expert installation of PCs and software.</label>
+        </div>
+        
+        <div class="service-card">
+            <input type="checkbox" id="virusRemoval" value="Virus Removal">
+            <label for="virusRemoval">Virus Removal - Thorough removal of viruses and malware.</label>
+        </div>
+        
+        <div class="service-card">
+            <input type="checkbox" id="dataRecovery" value="Data Recovery">
+            <label for="dataRecovery">Data Recovery - Recover lost or corrupted data from your devices.</label>
+        </div>
+        
+        <div class="service-card">
+            <input type="checkbox" id="networkingSetup" value="Networking Setup">
+            <label for="networkingSetup">Networking Setup - Setup and configuration of home and office networks.</label>
+        </div>
+        
+        <div class="service-card">
+            <input type="checkbox" id="hardwareUpgrades" value="Hardware Upgrades">
+            <label for="hardwareUpgrades">Hardware Upgrades - Upgrade your computer’s hardware for better performance.</label>
+        </div>
+
+        <button onclick="bookServices()">Book Now</button>
+
+        <!-- Confirmation Message -->
+        <div class="confirmation" id="confirmationMessage"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Online Computer Showroom. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function bookServices() {
+            const confirmationMessage = document.getElementById('confirmationMessage');
+            const services = [];
+            
+            // Check which services are selected
+            if (document.getElementById('pcInstallation').checked) {
+                services.push(document.getElementById('pcInstallation').value);
+            }
+            if (document.getElementById('virusRemoval').checked) {
+                services.push(document.getElementById('virusRemoval').value);
+            }
+            if (document.getElementById('dataRecovery').checked) {
+                services.push(document.getElementById('dataRecovery').value);
+            }
+            if (document.getElementById('networkingSetup').checked) {
+                services.push(document.getElementById('networkingSetup').value);
+            }
+            if (document.getElementById('hardwareUpgrades').checked) {
+                services.push(document.getElementById('hardwareUpgrades').value);
+            }
+
+            // Show confirmation message
+            if (services.length > 0) {
+                confirmationMessage.textContent = `You have successfully booked the service(s): ${services.join(', ')}`;
+            } else {
+                confirmationMessage.textContent = `No services selected. Please select at least one service.`;
+            }
+            confirmationMessage.style.display = 'block'; // Show the message
+        }
+    </script>
+</body>
+</html>
